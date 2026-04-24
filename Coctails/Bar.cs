@@ -34,17 +34,25 @@ namespace Coctails
             while (x)
             {
                 Console.WriteLine($"\nWelcome! The Menu has: {String.Join("\n", Menu)}\nPlease choose one based on their name, or press enter to finish your order!");
-                string Choice = Console.ReadLine().ToLower();
-                if (Choice==null)
+                string choice = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(choice))
                 {
                     x = false;
                     return OPrice;
                 }
-                var ChoicePrice = Menu.Where(x =>x.Name.ToLower() ==Choice); //?
-                OPrice += 1;
+                var selectedCoctail = Menu.FirstOrDefault(x => x.Name.Equals(choice, StringComparison.OrdinalIgnoreCase));
+                if (selectedCoctail != null)
+                {
+                    Console.WriteLine($"Added: {selectedCoctail.Name} - Price: {selectedCoctail.Price}");
+                    OPrice += selectedCoctail.Price;
+                    continue;
+                }
+                else
+                {
+                    Console.WriteLine("No such cocktail found. Please try again.");
+                }
             }
-            Console.WriteLine($"\nError...");
-            return 0;
+
         }
     }
 }

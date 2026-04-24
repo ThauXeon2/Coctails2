@@ -94,7 +94,7 @@
             //5. The biggest drink:
             var BigDrink = Bar.Menu.MaxBy(x => x.DL);
             Console.WriteLine(BigDrink);
-            //6. Every unique alcohol type:
+            //6. Every unique alcohol type combination:
             var AlcoholTypes = Bar.Menu.Select(x => x.AlcoholTypes.Distinct());
             Console.WriteLine(AlcoholTypes);
             //7. The highest alcohol %:
@@ -105,6 +105,7 @@
             Console.WriteLine(TwentyPercent);
             //9. Change the Bartender's name:
             Bar.BartenderName = "Feri";
+            Console.WriteLine(Bar.BartenderName);
             //10. Raise the prices by 5%:
             foreach (var y in Bar.Menu)
             {

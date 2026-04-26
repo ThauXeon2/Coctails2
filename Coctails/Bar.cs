@@ -12,6 +12,7 @@ namespace Coctails
         public string BarName { get; set; }
         public List<Coctail> Menu { get; set; }
         public string Address { get; set; }
+        public int OPrice { get; set; }
         public Bar(string bartenderName, string barName, List<Coctail> menu, string address)
         {
             BartenderName = bartenderName;
@@ -26,19 +27,25 @@ namespace Coctails
             Address = address;
             Menu = new();
         }
-        public override string ToString() => $"| Bartender: {BartenderName} | {BarName} | The Menu: {String.Join("\n",Menu)} | {Address} |";
-        public int Order()
+        public override string ToString()
         {
-            int OPrice = 0;
+            Console.Clear();
+            return $"\n| Bartender: {BartenderName} | {BarName} | {Address} |";
+        }
+        public void Order()
+        {
+            OPrice = 0;
             bool x = true;
             while (x)
             {
-                Console.WriteLine($"\nWelcome! The Menu has: {String.Join("\n", Menu)}\nPlease choose one based on their name, or press enter to finish your order!");
+                Thread.Sleep(2000);
+                Console.Clear();
+                Console.WriteLine($"\nThe Menu today has: {String.Join("\n", Menu)}\nPlease choose one based on their name, or press enter to finish your order!");
                 string choice = Console.ReadLine();
                 if (string.IsNullOrWhiteSpace(choice))
                 {
                     x = false;
-                    return OPrice;
+                    return;
                 }
                 var selectedCoctail = Menu.FirstOrDefault(x => x.Name.Equals(choice, StringComparison.OrdinalIgnoreCase));
                 if (selectedCoctail != null)
@@ -49,7 +56,7 @@ namespace Coctails
                 }
                 else
                 {
-                    Console.WriteLine("No such cocktail found. Please try again.");
+                    Console.WriteLine("\nNo such cocktail found. Please try again.");
                 }
             }
 

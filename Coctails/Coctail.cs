@@ -37,7 +37,7 @@ namespace Coctails
         public override string ToString()
         {
             string Alc = ContainsAlcohol ? "Yes" : "No";
-            return $"| {Name} | Alcohol %: {Percent} | Contains Alcohol?: {Alc} | Size: {DL}dl | Alcohol types:{AlcoholTypes} | Price: ${Price} |";
+            return $"\n| {Name} | Alcohol %: {Percent} | Contains Alcohol?: {Alc} | Size: {DL}dl | Alcohol types:{AlcoholTypes} | Price: ${Price} |";
         }
     }
 }

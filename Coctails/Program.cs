@@ -4,22 +4,23 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine($"\nGive the name of the bartender: ");
+            Console.WriteLine($"\nGive the name of the bartender: \n");
             string BTName = Console.ReadLine();
-            Console.WriteLine($"\nGive the name of the bar: ");
+            Console.WriteLine($"\nGive the name of the bar: \n");
             string BName = Console.ReadLine();
-            Console.WriteLine($"\nGive the name of the address: ");
+            Console.WriteLine($"\nGive the name of the address: \n");
             string AName = Console.ReadLine();
             Bar Bar = FileManager.BarCreator(BTName, BName, FileManager.FileLoad("Coctails.csv"), AName);
 
             //1. Print out the bar details and the coctails:
             Console.WriteLine(Bar);
             //2. put down an order
-            int bill = Bar.Order();
+            Bar.Order();
+            int bill = Bar.OPrice;
             bool x = true;
             while (x)
             {
-                Console.WriteLine($"\nHow would you like to pay?: \n1. Cash, \n2. Card, \n3. Tab ($100 max limit)");
+                Console.WriteLine($"\nHow would you like to pay?: \n1. Cash, \n2. Card, \n3. Tab ($100 max limit)\n");
                 int choice = int.Parse(Console.ReadLine());
                 if (choice > 0 && choice < 4)
                 {
@@ -87,29 +88,39 @@
             }
             //3. The most expensive coctail:
             var MExpensive = Bar.Menu.MaxBy(x => x.Price);
-            Console.WriteLine(MExpensive);
+            Console.WriteLine($"\nMost Expensive Cocktail: {MExpensive.Name}, Price: ${MExpensive.Price}");
             //4. All the drinks containing alcohol:
-            var Alcohol = Bar.Menu.Where(x => x.ContainsAlcohol == true);
-            Console.WriteLine(Alcohol);
+            var Alcohol = Bar.Menu.Select(x => x).Where(x => x.ContainsAlcohol == true);
+            foreach (var y in Alcohol)
+            {
+                Console.WriteLine($"\nName: {y.Name}, Contains Alcohol: {y.ContainsAlcohol}");
+            }
             //5. The biggest drink:
             var BigDrink = Bar.Menu.MaxBy(x => x.DL);
-            Console.WriteLine(BigDrink);
+            Console.WriteLine($"\nTheBiggest Drink: {BigDrink.Name}, Size: {BigDrink.DL} DL");
             //6. Every unique alcohol type combination:
-            var AlcoholTypes = Bar.Menu.Select(x => x.AlcoholTypes.Distinct());
-            Console.WriteLine(AlcoholTypes);
+            var AlcoholTypes = Bar.Menu.Select(x => x.AlcoholTypes).Distinct();
+            foreach (var y in AlcoholTypes)
+            {
+                Console.WriteLine($"\nAlcohol Type: {y}");
+            }
             //7. The highest alcohol %:
             var HighestAlcPerc = Bar.Menu.MaxBy(x => x.Percent);
-            Console.WriteLine(HighestAlcPerc);
+            Console.WriteLine($"\nHighest Alcohol %: {HighestAlcPerc.Name}, Percentage: {HighestAlcPerc.Percent}");
             //8. Print the drinks with over 20% alcohol:
-            var TwentyPercent = Bar.Menu.Where(x => x.Percent > 20);
-            Console.WriteLine(TwentyPercent);
+            var TwentyPercent = Bar.Menu.Select(x => x).Where(x => x.Percent > 20);
+            foreach (var y in TwentyPercent)
+            {
+                Console.WriteLine($"\nName: {y.Name}, Alcohol %: {y.Percent}");
+            }
             //9. Change the Bartender's name:
             Bar.BartenderName = "Feri";
             Console.WriteLine(Bar.BartenderName);
             //10. Raise the prices by 5%:
             foreach (var y in Bar.Menu)
             {
-                y.Price += (int)(y.Price * 0.05);
+                y.Price += (int)(y.Price * 0.2);
+                Console.WriteLine($"\nName: {y.Name}, New Price: {y.Price}");
             }
         }
     }
